@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NorthCity</title>
+    <style>
+        /* Réinitialisation et style général */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b1138; /* Bleu nuit très foncé */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* En-tête (Navbar) */
+        header {
+            background-color: #1f2229;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a, nav button {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #d1d5db; /* Blanc/gris clair par défaut */
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav button:hover {
+            color: #ffffff;
+        }
+
+        /* Couleur bleue pour l'onglet actif */
+        nav button.active {
+            color: #4a80f5;
+        }
+
+        /* Contenu principal */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Section Infos */
+        .section-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 50px 40px;
+            gap: 50px;
+        }
+
+        .text-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .text-content h1 {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .text-content p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #e5e7eb;
+        }
+
+        /* Texte en surbrillance jaune */
+        .highlight {
+            color: #facc15;
+            font-weight: 600;
+        }
+
+        /* Conteneur des images */
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 500px;
+            height: 280px; /* Hauteur fixe pour garder un rendu propre même sans image */
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #4b5563; /* Bordure grise */
+            background-color: #161b40; /* Fond temporaire avant que tu mettes tes images */
+        }
+
+        /* Ligne de séparation horizontale */
+        .divider {
+            border: none;
+            height: 2px;
+            background-color: #6b7280;
+            width: 100%;
+        }
+
+        /* Section Membres (vide par défaut) */
+        #vue-membres {
+            display: none; /* Caché au démarrage */
+            flex: 1;
+            padding: 50px 40px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Pied de page (Footer) */
+        footer {
+            background-color: #1f2229;
+            padding: 15px 230px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 35px;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-links span {
+            color: #9ca3af;
+        }
+
+        /* Adaptation mobile / petits écrans */
+        @media (max-width: 850px) {
+            .section-row {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+            /* Inverse l'ordre sur mobile pour la 2e section afin que le texte reste au-dessus de l'image */
+            .section-row.reverse-mobile {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EN-TÊTE -->
+    <header>
+        <div class="logo">NorthCity</div>
+        <nav>
+            <button id="btn-infos" class="active" onclick="afficherOnglet('infos')">Infos</button>
+            <button id="btn-membres" onclick="afficherOnglet('membres')">Membres</button>
+            <!-- Remplace "#" par le lien de ta map interactive -->
+            <a href="http://144.31.46.6:14602" target="_blank">Map Intéractive</a>
+        </nav>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+        
+        <!-- VUE 1 : INFOS (Affichée par défaut) -->
+        <div id="vue-infos">
+            <!-- Première rangée -->
+            <section class="section-row">
+                <div class="text-content">
+                    <h1>Qu'es-ce que c'est <span class="highlight">NorthCity</span> ?</h1>
+                    <p>
+                        <span class="highlight">NorthCity</span> est un projet de serveur Minecraft québécois créé en avril 2026 par trois builders passioné. Le but du serveur est d'avoir un serveur mieux réglementé, car nous trouvions que les autres serveurs Minecraft de build n'était pas assez réglementé. Chacun a sa ville distincte relié aux autres par des réseaux de routes et autoroutes. Le style d'architecture du serveur est le style nord-américain, spécifiquement du québec. Dans les villes, nous trouvons des maisons, des commerces, des immeubles et bien d'autres.
+                    </p>
+                </div>
+                <div class="image-container">
+                    <!-- Mets le chemin de ta première image dans src="..." -->
+                    <img src="Image-Accueil1.png" alt="Vue aérienne de NorthCity">
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- Deuxième rangée -->
+            <section class="section-row reverse-mobile">
+                <div class="image-container">
+                    <!-- Mets le chemin de ta deuxième image dans src="..." -->
+                    <img src="Image-Accueil2.png" alt="Stationnement et commerces de NorthCity">
+                </div>
+                <div class="text-content">
+                    <h1>Comment nous <span class="highlight">rejoindre</span> ?</h1>
+                    <p>
+                        Si vous êtes intéressé à <span class="highlight">rejoindre</span> notre projet, vous devez avoir de l'expérience avec la construction Minecraft. Vous devez également avoir la version JAVA de Minecraft. Ensuite, vous devez <span class="highlight">rejoindre</span> le serveur discord avec le lien au bas de la page web. Rendu sur le serveur, toute les instructions a suivre seront indiqué pour vous aider a rejoindre notre projet.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- VUE 2 : MEMBRES (Vide, s'affiche quand on clique sur Membres) -->
+        <div id="vue-membres">
+            <!-- Tu pourras ajouter le contenu de tes membres ici plus tard -->
+        </div>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <div class="logo">NorthCity</div>
+        <div class="footer-links">
+            <!-- Remplace "#" par ton lien d'invitation Discord -->
+            <a href="https://discord.gg/wKQvgjGreV" target="_blank">Serveur discord</a>
+            <span>Créé par <a href="https://king-capybara-portfolio.netlify.app/" target="_blank">King_Capybara</a></span>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT POUR GÉRER LES ONGLETS INFOS / MEMBRES -->
+    <script>
+        function afficherOnglet(onglet) {
+            const vueInfos = document.getElementById('vue-infos');
+            const vueMembres = document.getElementById('vue-membres');
+            const btnInfos = document.getElementById('btn-infos');
+            const btnMembres = document.getElementById('btn-membres');
+
+            if (onglet === 'infos') {
+                vueInfos.style.display = 'block';
+                vueMembres.style.display = 'none';
+                
+                btnInfos.classList.add('active');
+                btnMembres.classList.remove('active');
+            } else if (onglet === 'membres') {
+                vueInfos.style.display = 'none';
+                vueMembres.style.display = 'block';
+                
+                btnMembres.classList.add('active');
+                btnInfos.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
